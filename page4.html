@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowers For You 🌸</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #10071f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+}
+
+.screen {
+    width: min(100vw, 56.25vh, 430px);
+    aspect-ratio: 9 / 16;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        160deg,
+        #301052,
+        #542276,
+        #190a30
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 22px;
+    text-align: center;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ffe5a3;
+    box-shadow: 0 0 8px #ffdc80;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.6); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+h1 {
+    position: relative;
+    z-index: 2;
+    color: #ffdc82;
+    font-size: clamp(25px, 7vw, 35px);
+    line-height: 1.4;
+    margin-bottom: 30px;
+    text-shadow:
+        0 0 10px #ffc85c,
+        2px 3px 5px #17051f;
+}
+
+/* Flower frame */
+
+.flower-frame {
+    position: relative;
+    z-index: 2;
+    width: 82%;
+    max-width: 300px;
+    padding: 10px;
+    border: 2px solid #edc66d;
+    border-radius: 12px;
+    background: linear-gradient(
+        145deg,
+        #f7d99a,
+        #a76a2d,
+        #f9dc91
+    );
+    box-shadow:
+        0 0 15px #ffc85c88,
+        0 0 35px #dba5ff44;
+}
+
+.flower-frame img {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    border-radius: 5px;
+    background: #28133b;
+}
+
+/* Loading */
+
+.loading-area {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin-top: 35px;
+}
+
+.loading-text {
+    color: #f1dcff;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.progress {
+    width: 75%;
+    height: 5px;
+    margin: auto;
+    background: #ffffff35;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #d69cff, #ffdb7a);
+    animation: load 15s linear forwards;
+}
+
+@keyframes load {
+    to { width: 100%; }
+}
+
+.timer {
+    color: #ffdc91;
+    font-size: 12px;
+    margin-top: 13px;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+
+    <h1>FIRST FLOWERS<br>FOR YOU 🌷</h1>
+
+    <div class="flower-frame">
+        <img
+            src="https://imgh.in/host/4623wb"
+            alt="Flowers for Vaishnavi"
+        >
+    </div>
+
+    <div class="loading-area">
+
+        <p class="loading-text">
+            Loading your next surprise...
+        </p>
+
+        <div class="progress">
+            <div class="bar"></div>
+        </div>
+
+        <p class="timer" id="timer">
+            PLEASE WAIT... 15
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+// Twinkling stars
+const screen = document.getElementById("screen");
+
+for (let i = 0; i < 65; i++) {
+    const star = document.createElement("div");
+
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    screen.appendChild(star);
+}
+
+// 15-second countdown
+let seconds = 15;
+
+const countdown = setInterval(() => {
+
+    seconds--;
+
+    if (seconds > 0) {
+        document.getElementById("timer").textContent =
+            "PLEASE WAIT... " + seconds;
+    } else {
+        clearInterval(countdown);
+
+        window.location.href = "page5.html";
+    }
+
+}, 1000);
+
+</script>
+
+</body>
+</html>
