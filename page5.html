@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Those Eyes 💜</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #10071f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+}
+
+.screen {
+    width: min(100vw, 56.25vh, 430px);
+    aspect-ratio: 9 / 16;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        160deg,
+        #301052,
+        #542276,
+        #190a30
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 22px;
+    text-align: center;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ffe5a3;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ffdc80;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.6); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+h1 {
+    position: relative;
+    z-index: 2;
+    color: #ffdc82;
+    font-size: 27px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 12px #ffc85c;
+}
+
+/* Golden photo frame */
+
+.photo-frame {
+    position: relative;
+    z-index: 2;
+    width: 82%;
+    max-width: 300px;
+    padding: 10px;
+    border: 2px solid #edc66d;
+    border-radius: 12px;
+    background: linear-gradient(
+        145deg,
+        #f7d99a,
+        #a76a2d,
+        #f9dc91
+    );
+    box-shadow:
+        0 0 15px #ffc85c88,
+        0 0 35px #dba5ff44;
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 5px;
+    background: #28133b;
+}
+
+/* Romantic message */
+
+.message {
+    position: relative;
+    z-index: 2;
+    color: #fff0cb;
+    font-size: 15px;
+    line-height: 1.8;
+    letter-spacing: .5px;
+    margin-top: 24px;
+    min-height: 85px;
+    max-width: 330px;
+    text-shadow: 0 0 9px #ffd88a66;
+}
+
+.cursor {
+    color: #ffdc82;
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Loading */
+
+.loading-area {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin-top: 20px;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.loading-area.show {
+    opacity: 1;
+}
+
+.loading-text {
+    color: #f1dcff;
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.progress {
+    width: 75%;
+    height: 5px;
+    margin: auto;
+    background: #ffffff35;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #d69cff, #ffdb7a);
+}
+
+.bar.animate {
+    animation: load 15s linear forwards;
+}
+
+@keyframes load {
+    to { width: 100%; }
+}
+
+.timer {
+    color: #ffdc91;
+    font-size: 11px;
+    margin-top: 12px;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+
+    <h1>THOSE BEAUTIFUL EYES ✨</h1>
+
+    <div class="photo-frame">
+        <img
+            src="https://imgh.in/host/0oo1l1"
+            alt="Beautiful eyes"
+        >
+    </div>
+
+    <p class="message" id="message"></p>
+    <span class="cursor" id="cursor">|</span>
+
+    <div class="loading-area" id="loadingArea">
+
+        <p class="loading-text">
+            Preparing the next surprise...
+        </p>
+
+        <div class="progress">
+            <div class="bar" id="bar"></div>
+        </div>
+
+        <p class="timer" id="timer">
+            PLEASE WAIT... 15
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+// Twinkling stars
+const screen = document.getElementById("screen");
+
+for (let i = 0; i < 65; i++) {
+    const star = document.createElement("div");
+
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    screen.appendChild(star);
+}
+
+// Message typewriter
+const message =
+"THE MOST BEAUTIFUL, UNIQUE, HAZELNUT COLOURED EYES GOT ME SO IMPRESSED...";
+
+let index = 0;
+
+function typeWriter() {
+
+    if (index < message.length) {
+
+        document.getElementById("message").textContent +=
+            message.charAt(index);
+
+        index++;
+
+        setTimeout(typeWriter, 85);
+
+    } else {
+
+        document.getElementById("cursor").style.display = "none";
+
+        startLoading();
+    }
+}
+
+// 15-second loading
+function startLoading() {
+
+    document.getElementById("loadingArea").classList.add("show");
+    document.getElementById("bar").classList.add("animate");
+
+    let seconds = 15;
+
+    const timer = document.getElementById("timer");
+
+    const countdown = setInterval(() => {
+
+        seconds--;
+
+        if (seconds > 0) {
+            timer.textContent = "PLEASE WAIT... " + seconds;
+        } else {
+            clearInterval(countdown);
+            window.location.href = "page6.html";
+        }
+
+    }, 1000);
+}
+
+// Start
+setTimeout(typeWriter, 700);
+
+</script>
+
+</body>
+</html>
