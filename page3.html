@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Message For You 💜</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #10071f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+}
+
+.screen {
+    width: min(100vw, 56.25vh, 430px);
+    aspect-ratio: 9 / 16;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #54266e, transparent 65%),
+        linear-gradient(160deg, #170925, #35134f, #10071f);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+}
+
+/* Twinkling stars */
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ffe6a3;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ffda7b;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.6); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+.heading {
+    color: #f9d989;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Message frame */
+
+.message-frame {
+    width: 100%;
+    max-width: 330px;
+    min-height: 235px;
+    padding: 27px 21px;
+    position: relative;
+    z-index: 2;
+
+    border: 1px solid #eac36e;
+    border-radius: 13px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff12,
+        #d8a7ff12
+    );
+
+    box-shadow:
+        0 0 12px #f5cb7655,
+        0 0 35px #d39aff22,
+        inset 0 0 20px #ffffff08;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.message-frame::before {
+    content: "✦";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffdc83;
+    background: #35134f;
+    padding: 0 12px;
+    font-size: 20px;
+}
+
+.message-frame::after {
+    content: "✦";
+    position: absolute;
+    bottom: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffdc83;
+    background: #35134f;
+    padding: 0 12px;
+    font-size: 18px;
+}
+
+#message {
+    color: #fff1d0;
+    font-size: clamp(14px, 4vw, 17px);
+    line-height: 1.9;
+    letter-spacing: .5px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 8px #ffd88a55;
+    text-align: center;
+}
+
+.cursor {
+    color: #ffdc83;
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Loading area */
+
+.loading-area {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin-top: 38px;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.loading-area.show {
+    opacity: 1;
+}
+
+.loading-text {
+    color: #e8d3ff;
+    font-size: 13px;
+    margin-bottom: 14px;
+    letter-spacing: .5px;
+}
+
+.progress {
+    width: 75%;
+    height: 5px;
+    margin: auto;
+    background: #ffffff25;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #d59bff, #ffda77);
+    border-radius: 20px;
+}
+
+.bar.animate {
+    animation: loading 30s linear forwards;
+}
+
+@keyframes loading {
+    to { width: 100%; }
+}
+
+.timer {
+    color: #ffdc91;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+    min-height: 14px;
+}
+
+.footer {
+    position: absolute;
+    bottom: 25px;
+    color: #c9b3df;
+    font-size: 10px;
+    letter-spacing: 3px;
+    z-index: 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+
+    <p class="heading">A LITTLE WISH FOR YOU ✨</p>
+
+    <div class="message-frame">
+        <p id="message"></p>
+        <span class="cursor" id="cursor">|</span>
+    </div>
+
+    <div class="loading-area" id="loadingArea">
+
+        <p class="loading-text">
+            Preparing something special for you... 💜
+        </p>
+
+        <div class="progress">
+            <div class="bar" id="bar"></div>
+        </div>
+
+        <p class="timer" id="timer">PLEASE WAIT... 30</p>
+
+    </div>
+
+    <div class="footer">
+        WITH LOTS OF GOOD WISHES ✨
+    </div>
+
+</div>
+
+<script>
+
+// Create twinkling stars
+const screen = document.getElementById("screen");
+
+for (let i = 0; i < 65; i++) {
+    const star = document.createElement("div");
+
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    screen.appendChild(star);
+}
+
+// Your New Year message
+const message =
+"MAY THE NEW YEAR BRING YOU EVERYTHING YOU HAVE EVER WANTED AND MORE....\n\nTHIS YEAR WILL BE GENTLE WITH YOU AND CARRY YOU SOFTLY INTO THE FUTURE, YOU HAVE BEEN DREAMING OF...";
+
+// Typewriter effect
+const messageElement = document.getElementById("message");
+const cursor = document.getElementById("cursor");
+
+let index = 0;
+
+function typeWriter() {
+
+    if (index < message.length) {
+
+        messageElement.textContent += message.charAt(index);
+        index++;
+
+        setTimeout(typeWriter, 75);
+
+    } else {
+
+        cursor.style.display = "none";
+
+        // Start 30-second loading after typing finishes
+        startLoading();
+    }
+}
+
+// Loading screen for 30 seconds
+function startLoading() {
+
+    const loadingArea = document.getElementById("loadingArea");
+    const bar = document.getElementById("bar");
+    const timer = document.getElementById("timer");
+
+    loadingArea.classList.add("show");
+    bar.classList.add("animate");
+
+    let seconds = 30;
+
+    const countdown = setInterval(() => {
+
+        seconds--;
+
+        if (seconds > 0) {
+            timer.textContent = "PLEASE WAIT... " + seconds;
+        } else {
+            clearInterval(countdown);
+            timer.textContent = "READY ✨";
+
+            window.location.href = "page4.html";
+        }
+
+    }, 1000);
+}
+
+// Start typing after page loads
+setTimeout(typeWriter, 1000);
+
+</script>
+
+</body>
+</html>
