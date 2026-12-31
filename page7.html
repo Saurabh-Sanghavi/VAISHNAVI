@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page 7 💜</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #10071f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+}
+
+.screen {
+    width: min(100vw, 56.25vh, 430px);
+    aspect-ratio: 9 / 16;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        160deg,
+        #301052,
+        #542276,
+        #190a30
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 22px;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ffe5a3;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ffdc80;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.6); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+/* Same frame for both photos */
+
+.photo-frame {
+    position: relative;
+    z-index: 2;
+    width: 82%;
+    max-width: 300px;
+    height: 340px;
+    padding: 10px;
+    border: 2px solid #edc66d;
+    border-radius: 12px;
+    background: linear-gradient(
+        145deg,
+        #f7d99a,
+        #a76a2d,
+        #f9dc91
+    );
+    box-shadow:
+        0 0 15px #ffc85c88,
+        0 0 35px #dba5ff44;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 5px;
+    background: #28133b;
+    display: none;
+}
+
+.photo-frame img.visible {
+    display: block;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Loading */
+
+.loading-area {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.loading-text {
+    color: #f1dcff;
+    font-size: 14px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.progress {
+    width: 75%;
+    height: 5px;
+    margin: auto;
+    background: #ffffff35;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #d69cff, #ffdb7a);
+    border-radius: 20px;
+}
+
+.bar.animate {
+    animation: load linear forwards;
+}
+
+@keyframes load {
+    to { width: 100%; }
+}
+
+.timer {
+    color: #ffdc91;
+    font-size: 12px;
+    margin-top: 13px;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+
+    <div class="photo-frame">
+
+        <img
+            id="photo1"
+            src="https://imgh.in/host/nlodec"
+            alt="First surprise photo"
+        >
+
+        <img
+            id="photo2"
+            src="https://imgh.in/host/d26ess"
+            alt="Second surprise photo"
+        >
+
+    </div>
+
+    <div class="loading-area" id="loadingArea">
+
+        <p class="loading-text" id="loadingText">
+            PLEASE WAIT...
+        </p>
+
+        <div class="progress">
+            <div class="bar" id="bar"></div>
+        </div>
+
+        <p class="timer" id="timer">15</p>
+
+    </div>
+
+</div>
+
+<script>
+
+// Twinkling stars
+const screen = document.getElementById("screen");
+
+for (let i = 0; i < 65; i++) {
+    const star = document.createElement("div");
+
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    screen.appendChild(star);
+}
+
+const photo1 = document.getElementById("photo1");
+const photo2 = document.getElementById("photo2");
+
+const loadingText = document.getElementById("loadingText");
+const timer = document.getElementById("timer");
+const bar = document.getElementById("bar");
+
+// Countdown helper
+function runLoading(seconds, callback) {
+
+    let remaining = seconds;
+
+    timer.textContent = remaining;
+
+    bar.style.animation = "none";
+    bar.offsetWidth;
+    bar.style.animation = `load ${seconds}s linear forwards`;
+
+    const countdown = setInterval(() => {
+
+        remaining--;
+
+        if (remaining > 0) {
+            timer.textContent = remaining;
+        } else {
+            clearInterval(countdown);
+            callback();
+        }
+
+    }, 1000);
+}
+
+// First loading: 15 seconds
+runLoading(15, () => {
+
+    // Show first photo for 10 seconds
+    photo1.classList.add("visible");
+    loadingText.style.display = "none";
+    bar.style.display = "none";
+    timer.style.display = "none";
+
+    setTimeout(() => {
+
+        // Hide first photo, show second photo
+        photo1.classList.remove("visible");
+        photo2.classList.add("visible");
+
+        // Keep second photo visible for 10 seconds
+        setTimeout(() => {
+
+            // Hide second photo
+            photo2.classList.remove("visible");
+
+            // Start final loading
+            loadingText.style.display = "block";
+            loadingText.textContent = "PLEASE WAIT...";
+            bar.style.display = "block";
+            timer.style.display = "block";
+
+            runLoading(10, () => {
+                window.location.href = "page8.html";
+            });
+
+        }, 10000);
+
+    }, 10000);
+
+});
+
+</script>
+
+</body>
+</html>
