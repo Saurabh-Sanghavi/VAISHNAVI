@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Question For You</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #10071f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+}
+
+.screen {
+    width: min(100vw, 56.25vh, 430px);
+    aspect-ratio: 9 / 16;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        160deg,
+        #301052,
+        #542276,
+        #190a30
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 28px;
+    text-align: center;
+}
+
+/* Twinkling stars */
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ffe5a3;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ffdc80;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.6); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+/* Message frame */
+
+.message-frame {
+    width: 100%;
+    max-width: 340px;
+    padding: 35px 23px;
+    position: relative;
+    z-index: 2;
+
+    border: 1.5px solid #edc66d;
+    border-radius: 13px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff12,
+        #d8a7ff12
+    );
+
+    box-shadow:
+        0 0 15px #ffc85c55,
+        0 0 35px #dba5ff22,
+        inset 0 0 20px #ffffff08;
+}
+
+#message {
+    color: #fff0d1;
+    font-size: clamp(15px, 4vw, 18px);
+    line-height: 2;
+    letter-spacing: .4px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 8px #ffd88a55;
+}
+
+.cursor {
+    color: #ffdc82;
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+
+    <div class="message-frame">
+
+        <p id="message"></p>
+        <span class="cursor" id="cursor">|</span>
+
+    </div>
+
+</div>
+
+<script>
+
+// Twinkling stars
+const screen = document.getElementById("screen");
+
+for (let i = 0; i < 55; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    screen.appendChild(star);
+}
+
+// Your message
+const message =
+"A QUESTION FOR YOU...\n\nGive me an answer when we meet and have Korean cheese burger again...\n\nWhat is the thing or problem you are going through and you haven't told anyone yet?\n\nMujhe jaan na tha because I want to learn things about you that no one has cared about.";
+
+let index = 0;
+
+function typeWriter() {
+
+    if (index < message.length) {
+
+        document.getElementById("message").textContent +=
+            message.charAt(index);
+
+        index++;
+
+        setTimeout(typeWriter, 75);
+
+    } else {
+
+        document.getElementById("cursor").style.display = "none";
+
+    }
+}
+
+setTimeout(typeWriter, 800);
+
+</script>
+
+</body>
+</html>
