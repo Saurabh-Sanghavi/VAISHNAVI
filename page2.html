@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy New Year Vaishnavi 💜</title>
+<title>Happy New Year</title>
 
 <style>
 * {
@@ -14,132 +14,115 @@
 }
 
 body {
-    background: #10051f;
-    font-family: Georgia, serif;
-    overflow: hidden;
-    height: 100vh;
+    min-height: 100vh;
+    background: #10071f;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
 }
 
 .screen {
     width: min(100vw, 56.25vh, 430px);
     aspect-ratio: 9 / 16;
-    height: auto;
-    max-height: 100vh;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(
-        180deg,
-        #100522,
-        #301052,
-        #170b35,
-        #090416
-    );
+    background:
+        radial-gradient(ellipse at 50% 45%, #54216f 0%, transparent 55%),
+        linear-gradient(180deg, #100720, #291044 55%, #110821);
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
     text-align: center;
-}
-
-.sky {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
+    flex-direction: column;
+    padding: 20px;
 }
 
 /* Stars */
+
 .star {
     position: absolute;
     width: 3px;
     height: 3px;
-    background: #fff0b0;
     border-radius: 50%;
-    box-shadow: 0 0 8px #ffe5a0;
+    background: #ffe9b0;
+    box-shadow: 0 0 8px #ffd77a;
     animation: sparkle 2s infinite alternate;
 }
 
 @keyframes sparkle {
-    from { opacity: 0.2; }
-    to { opacity: 1; }
+    from { opacity: .2; transform: scale(.6); }
+    to { opacity: 1; transform: scale(1.5); }
 }
 
-/* Lanterns */
+/* Floating lanterns */
+
 .lantern {
     position: absolute;
     bottom: -100px;
     width: 34px;
-    height: 45px;
-    border-radius: 45% 45% 35% 35%;
+    height: 48px;
     background: linear-gradient(
         90deg,
-        #a64c15,
-        #ffb347,
-        #fff0a3,
-        #ff9b35
+        #a94a13,
+        #ffce69,
+        #e98b27
     );
+    border-radius: 45% 45% 35% 35%;
     box-shadow:
-        0 0 15px #ffad42,
-        0 0 35px #ff8c24aa;
+        0 0 18px #ffb33d,
+        inset 0 0 12px #fff1a0;
     animation: floatUp linear infinite;
+    opacity: .9;
 }
 
 .lantern::before {
     content: "";
     position: absolute;
-    left: 7px;
-    right: 7px;
     top: 7px;
-    bottom: 5px;
-    border-left: 1px solid #7c3c1b;
-    border-right: 1px solid #7c3c1b;
-    border-radius: 40%;
+    left: 5px;
+    right: 5px;
+    height: 2px;
+    background: #8d451f;
 }
 
 .lantern::after {
     content: "";
     position: absolute;
-    width: 12px;
-    height: 4px;
-    bottom: -3px;
-    left: 11px;
-    background: #ffdc8a;
-    border-radius: 50%;
+    bottom: -7px;
+    left: 15px;
+    width: 4px;
+    height: 9px;
+    background: #ffca67;
+    box-shadow: 0 0 10px #ffc34d;
 }
 
 @keyframes floatUp {
     0% {
-        transform: translateY(0) rotate(-5deg);
+        transform: translateY(0) translateX(0) rotate(-5deg);
         opacity: 0;
     }
-    10% {
-        opacity: 1;
-    }
+    10% { opacity: .9; }
     50% {
-        transform: translateY(-55vh) rotate(6deg);
+        transform: translateY(-55vh) translateX(18px) rotate(5deg);
     }
-    90% {
-        opacity: 1;
-    }
+    90% { opacity: .8; }
     100% {
-        transform: translateY(-115vh) rotate(-5deg);
+        transform: translateY(-115vh) translateX(-15px) rotate(-5deg);
         opacity: 0;
     }
 }
 
-/* Main message */
-.message {
+/* Main text */
+
+.content {
     position: relative;
     z-index: 5;
-    padding: 15px;
     width: 100%;
-    animation: appear 2s ease forwards;
 }
 
-.top {
-    color: #ead3ff;
+.top-text {
+    color: #f4d9ff;
     font-size: 12px;
     letter-spacing: 5px;
     margin-bottom: 25px;
@@ -147,136 +130,161 @@ body {
 
 h1 {
     font-family: Georgia, serif;
-    font-size: clamp(38px, 11vw, 55px);
+    font-size: clamp(38px, 10vw, 52px);
     line-height: 1.3;
-    color: #ffdc83;
-    text-shadow:
-        0 0 10px #ffce66,
-        0 0 25px #e7a82c,
-        0 0 50px #d88a1b88;
+    font-weight: bold;
     letter-spacing: 2px;
+
+    background: linear-gradient(
+        180deg,
+        #fff6c9,
+        #ffdc72,
+        #c47a22
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 3px 1px #5d2a08)
+            drop-shadow(0 0 14px #ffc45c);
+
+    text-shadow: 0 0 1px #fff0a5;
 }
 
-.year {
-    color: #fff0c1;
-    font-size: 25px;
-    margin-top: 12px;
-    letter-spacing: 8px;
-    text-shadow: 0 0 15px #ffd477;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.decor {
+    color: #ffdb8a;
+    font-size: 27px;
+    margin-top: 22px;
+    margin-bottom: 55px;
 }
 
 /* Loading */
-.loading {
-    position: absolute;
-    bottom: 12%;
-    z-index: 5;
-    width: 85%;
-    color: #ead8ff;
-}
 
-.loading p {
-    font-size: 13px;
+.loading-text {
+    color: #f0dcff;
+    font-size: 14px;
     letter-spacing: 1px;
     margin-bottom: 17px;
 }
 
-.bar {
-    width: 100%;
-    height: 3px;
+.progress {
+    width: 78%;
+    height: 5px;
     background: #ffffff30;
-    border-radius: 10px;
+    border-radius: 20px;
     overflow: hidden;
+    margin: auto;
 }
 
-.progress {
-    height: 100%;
+.bar {
     width: 0%;
-    background: linear-gradient(90deg, #d9a5ff, #ffdc83);
-    box-shadow: 0 0 10px #ffdc83;
-    animation: load 7s linear forwards;
+    height: 100%;
+    background: linear-gradient(90deg, #d89bff, #ffdc78);
+    border-radius: 20px;
+    animation: load 15s linear forwards;
 }
 
 @keyframes load {
     to { width: 100%; }
 }
 
+.timer {
+    color: #ffe2a0;
+    font-size: 12px;
+    margin-top: 13px;
+    letter-spacing: 2px;
+}
+
+.footer {
+    position: absolute;
+    bottom: 25px;
+    color: #cbb3dc;
+    font-size: 10px;
+    letter-spacing: 3px;
+    z-index: 5;
+}
 </style>
 </head>
 
 <body>
 
-<div class="screen">
+<div class="screen" id="screen">
 
-    <div class="sky" id="sky"></div>
+    <div class="content">
 
-    <div class="message">
-        <p class="top">✨ A NEW BEGINNING ✨</p>
+        <p class="top-text"></p>
 
-        <h1>
-            HAPPY<br>
-            NEW YEAR
-        </h1>
+        <h1>HAPPY<br>NEW YEAR</h1>
 
-        <p class="year">2027</p>
+        <div class="decor">✦ 🏮 ✦</div>
+
+        <p class="loading-text">
+            Preparing something...
+        </p>
+
+        <div class="progress">
+            <div class="bar"></div>
+        </div>
+
+        <p class="timer" id="timer">
+            GETTING READY... 15
+        </p>
+
     </div>
 
-    <div class="loading">
-        <p>Preparing something special for you... 💜</p>
-        <div class="bar">
-            <div class="progress"></div>
-        </div>
+    <div class="footer">
+        A LITTLE MAGIC IS COMING 💜
     </div>
 
 </div>
 
 <script>
 
-// Create stars
-const sky = document.getElementById("sky");
-
-for (let i = 0; i < 65; i++) {
+// Create background stars
+for (let i = 0; i < 75; i++) {
     const star = document.createElement("div");
     star.className = "star";
     star.style.left = Math.random() * 100 + "%";
     star.style.top = Math.random() * 100 + "%";
     star.style.animationDelay = Math.random() * 3 + "s";
-    sky.appendChild(star);
+    document.getElementById("screen").appendChild(star);
 }
 
-// Create floating sky lanterns
-for (let i = 0; i < 16; i++) {
-
+// Create floating lanterns
+for (let i = 0; i < 13; i++) {
     const lantern = document.createElement("div");
     lantern.className = "lantern";
 
-    lantern.style.left = Math.random() * 95 + "%";
-    lantern.style.animationDuration =
-        (12 + Math.random() * 12) + "s";
+    lantern.style.left = (5 + Math.random() * 90) + "%";
+    lantern.style.animationDuration = (13 + Math.random() * 12) + "s";
+    lantern.style.animationDelay = (-Math.random() * 20) + "s";
 
-    lantern.style.animationDelay =
-        (-Math.random() * 20) + "s";
+    const size = 25 + Math.random() * 20;
+    lantern.style.width = size + "px";
+    lantern.style.height = (size * 1.4) + "px";
 
-    lantern.style.transform =
-        "scale(" + (0.6 + Math.random() * 0.7) + ")";
-
-    sky.appendChild(lantern);
+    document.getElementById("screen").appendChild(lantern);
 }
 
-// After exactly 7 seconds, open Page 3
-setTimeout(function() {
-    window.location.href = "page3.html";
-}, 7000);
+// 15-second countdown
+let seconds = 15;
+
+const timer = document.getElementById("timer");
+
+const countdown = setInterval(() => {
+    seconds--;
+
+    if (seconds > 0) {
+        timer.textContent = "GETTING READY... " + seconds;
+    } else {
+        clearInterval(countdown);
+        timer.textContent = "READY ✨";
+
+        window.location.href = "page3.html";
+    }
+
+}, 1000);
 
 </script>
 
