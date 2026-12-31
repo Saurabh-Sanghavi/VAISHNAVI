@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 🎀</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #10071f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+}
+
+.screen {
+    width: min(100vw, 56.25vh, 430px);
+    aspect-ratio: 9 / 16;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        160deg,
+        #301052,
+        #542276,
+        #190a30
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ffe5a3;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ffdc80;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.6); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+.frame {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 340px;
+    padding: 40px 20px;
+    border: 1.5px solid #edc66d;
+    border-radius: 13px;
+    background: #ffffff12;
+    box-shadow:
+        0 0 15px #ffc85c55,
+        0 0 35px #dba5ff22;
+}
+
+h1 {
+    font-size: clamp(32px, 9vw, 43px);
+    line-height: 1.4;
+    background: linear-gradient(
+        180deg,
+        #fff6c9,
+        #ffdc72,
+        #c47a22
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 10px #ffc45c88);
+}
+
+.message {
+    color: #fff0cb;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+.loading-area {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin-top: 35px;
+}
+
+.loading-text {
+    color: #f1dcff;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.progress {
+    width: 75%;
+    height: 5px;
+    margin: auto;
+    background: #ffffff35;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #d69cff, #ffdb7a);
+    animation: load 10s linear forwards;
+}
+
+@keyframes load {
+    to { width: 100%; }
+}
+
+.timer {
+    color: #ffdc91;
+    font-size: 12px;
+    margin-top: 13px;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+
+    <div class="frame">
+
+        <h1>HAPPY<br>NEW YEAR</h1>
+
+        <p class="message">
+            thank you for showing up all the time 🎀
+        </p>
+
+    </div>
+
+    <div class="loading-area">
+
+        <p class="loading-text">PLEASE WAIT...</p>
+
+        <div class="progress">
+            <div class="bar"></div>
+        </div>
+
+        <p class="timer" id="timer">10</p>
+
+    </div>
+
+</div>
+
+<script>
+
+// Twinkling stars
+const screen = document.getElementById("screen");
+
+for (let i = 0; i < 65; i++) {
+    const star = document.createElement("div");
+
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    screen.appendChild(star);
+}
+
+// 10-second countdown
+let seconds = 10;
+
+const countdown = setInterval(() => {
+
+    seconds--;
+
+    if (seconds > 0) {
+        document.getElementById("timer").textContent = seconds;
+    } else {
+        clearInterval(countdown);
+        window.location.href = "page9.html";
+    }
+
+}, 1000);
+
+</script>
+
+</body>
+</html>
