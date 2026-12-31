@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The End ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #17002e, #4b176d, #160024);
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+.screen {
+    width: min(100vw, 56.25vh, 430px);
+    aspect-ratio: 9 / 16;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 25px;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 20%, #fff, transparent),
+        radial-gradient(2px 2px at 70% 30%, #ffd700, transparent),
+        radial-gradient(2px 2px at 40% 75%, #fff, transparent),
+        radial-gradient(2px 2px at 85% 80%, #ffd700, transparent);
+    background-size: 130px 150px;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+.frame {
+    width: 100%;
+    padding: 12px;
+    border: 3px solid #d8ad45;
+    border-radius: 8px;
+    box-shadow: 0 0 25px rgba(255, 215, 100, 0.4);
+    background: rgba(30, 0, 45, 0.5);
+    position: relative;
+    z-index: 1;
+}
+
+.frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 3px;
+}
+
+.end-text {
+    display: none;
+    color: #f5d477;
+    font-size: clamp(32px, 9vw, 48px);
+    letter-spacing: 5px;
+    text-align: center;
+    text-shadow: 0 0 18px rgba(255, 215, 100, 0.8);
+    padding: 45px 10px;
+    animation: appear 2s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen">
+    <div class="stars"></div>
+
+    <div class="frame" id="frame">
+        <img src="https://imgh.in/host/ndm4tv" alt="A special memory">
+        <div class="end-text" id="endText">THE END ❤️</div>
+    </div>
+</div>
+
+<script>
+setTimeout(() => {
+    document.querySelector("img").style.display = "none";
+    document.getElementById("endText").style.display = "block";
+}, 10000);
+</script>
+
+</body>
+</html>
