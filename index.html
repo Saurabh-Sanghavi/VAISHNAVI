@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Vaishnavi🎀</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #160b32;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+}
+
+.screen {
+    width: min(100vw, 56.25vh, 430px);
+    aspect-ratio: 9 / 16;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        160deg,
+        #30105d,
+        #51218a,
+        #211044,
+        #100820
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 25px;
+    color: white;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 0 50px #8e44ad55;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    background: #fff4c2;
+    border-radius: 50%;
+    animation: twinkle 2s infinite ease-in-out;
+    box-shadow: 0 0 8px #ffe8a3;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.6);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.small-text {
+    color: #ead9ff;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    color: #ffd76a;
+    font-size: clamp(32px, 9vw, 43px);
+    font-weight: bold;
+    text-shadow: 0 0 15px #ffc94a88;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #e9d9ff;
+    font-size: 15px;
+    margin-bottom: 38px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #d9b7ff;
+    border-radius: 30px;
+    outline: none;
+    background: #ffffff18;
+    color: white;
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+input::placeholder {
+    color: #d5c2ed;
+}
+
+button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ffd76a, #fff0b2);
+    color: #38135c;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ffd76a66;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#error {
+    color: #ffb8d0;
+    font-size: 13px;
+    margin-top: 15px;
+    min-height: 18px;
+}
+
+.bottom-text {
+    position: absolute;
+    bottom: 28px;
+    color: #d9c5ef;
+    font-size: 11px;
+    letter-spacing: 2px;
+    z-index: 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen">
+
+    <div class="stars" id="stars"></div>
+
+    <div class="content">
+        <p class="small-text">✨ A LITTLE SURPRISE ✨</p>
+
+        <h1>Welcome<br>Vaishnavi 💜</h1>
+
+        <p class="subtitle">
+            hope it makes you smile...
+        </p>
+
+        <form id="passwordForm">
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter the secret password"
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">Unlock the Surprise ✨</button>
+        </form>
+
+        <p id="error"></p>
+    </div>
+
+    <div class="bottom-text">
+       
+    </div>
+
+</div>
+
+<script>
+// Create twinkling stars
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 65; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+
+    const size = Math.random() * 3 + 1;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    star.style.animationDuration = (1.5 + Math.random() * 3) + "s";
+
+    stars.appendChild(star);
+}
+
+// Password check
+document.getElementById("passwordForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const enteredPassword =
+        document.getElementById("password").value;
+
+    if (enteredPassword === "KOREAN BURGER") {
+        window.location.href = "page2.html";
+    } else {
+        document.getElementById("error").textContent =
+            "Oops! Wrong password. Try again 💜";
+    }
+});
+</script>
+
+</body>
+</html>
